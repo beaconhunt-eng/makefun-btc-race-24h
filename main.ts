@@ -50,6 +50,7 @@ function emaStep(prev: number | null, close: number, period: number): number {
 }
 
 function sma(values: number[], period: number): number | null {
+  if (!(period >= 1)) return null;
   if (values.length < period) return null;
   let sum = 0;
   for (let i = values.length - period; i < values.length; i++) sum += values[i];
